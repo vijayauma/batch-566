@@ -27,94 +27,16 @@ def get_weather(city: str):
         "condition": "Sunny"
     }
 
-After deploying it on Render, students can test:
 
-https://your-app.onrender.com/weather?city=Hyderabad
 
-The API returns:
 
 {
     "city": "Hyderabad",
     "temperature": 28,
     "condition": "Sunny"
 }
-4. Connect Streamlit to FastAPI
 
-Create another file:
 
-streamlit_app.py
-
-Install:
-
-pip install streamlit requests
-
-Then:
-
-import streamlit as st
-import requests
-
-st.title("Weather App")
-
-city = st.text_input("Enter city")
-
-if st.button("Get Weather"):
-    url = "https://your-app.onrender.com/weather"
-
-    response = requests.get(url, params={"city": city})
-
-    data = response.json()
-
-    st.write("City:", data["city"])
-    st.write("Temperature:", data["temperature"], "°C")
-    st.write("Condition:", data["condition"])
-
-Now the student enters:
-
-Hyderabad
-
-and clicks:
-
-Get Weather
-
-Streamlit sends the request to the FastAPI URL on Render and displays the response.
-
-5. Final architecture to explain
-                 GitHub
-                /      \
-               ↓        ↓
-        Render          Streamlit
-          ↓                ↓
-     FastAPI API       User Interface
-          ↑                ↓
-          └──── HTTP ──────┘
-
-So your next session can be structured as:
-
-Recap Swagger UI
-Why deploy an API?
-What is Render?
-Deploy FastAPI on Render
-Get the live API URL
-What is Streamlit?
-Create Streamlit UI
-Connect Streamlit → FastAPI
-Test the complete application
-Explain GitHub + Render + Streamlit connection
-
-If you want, I can 
-take you through the actual Render deployment step-by-step first, using the same FastAPI project you were working on yesterday, and then we can 
-build the Streamlit frontend.
-
-Absolutely. For your FastAPI + Streamlit demonstration, let's make a medium-level professional Streamlit interface with a sidebar, navigation, input fields, buttons, and a connection to your deployed FastAPI backend.
-
-1. Install Streamlit
-
-In your VS Code terminal:
-
-pip install streamlit requests
-2. Create streamlit_app.py
-
-Use this complete code:
 
 import streamlit as st
 import requests
